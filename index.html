@@ -25,46 +25,46 @@
 /* ============ Tokens ============ */
 :root{
   color-scheme:dark;
-  --bg:#111110;          /* warm charcoal-olive */
-  --surface:#24231d;
-  --surface-2:#2d2b24;
-  --line:#3c382e;
-  --text:#edeadf;        /* warm off-white */
-  --muted:#aaa496;
-  --accent:#dbbe70;      /* soft moss green */
-  --brass:#e6af7b;       /* warm amber — the human notes */
-  --button-text:#16130f;
-  --accent-hover:#e0c293;
-  --reading-top:#0c0a08;
-  --reading-bottom:#1b170f;
-  --hover-border:#5c5138;
+  --bg:#0e1210;          /* deep green-charcoal */
+  --surface:#18211c;
+  --surface-2:#202b25;
+  --line:#2f3d35;
+  --text:#e6ede8;        /* cool off-white with a green cast */
+  --muted:#9aaba0;
+  --accent:#6fbf8e;      /* soft moss green */
+  --brass:#a8d5ba;       /* pale sage — the human notes */
+  --button-text:#0a120d;
+  --accent-hover:#8ccfa6;
+  --reading-top:#090c0a;
+  --reading-bottom:#121a15;
+  --hover-border:#3f5a4a;
   --shadow:rgba(0,0,0,.35);
-  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
-  --font-body:"Figtree",system-ui,sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --font-display:"Roboto",system-ui,sans-serif;
+  --font-body:"Fira Sans",system-ui,sans-serif;
+  --font-mono:"Menlo",ui-monospace,monospace;
   /* spacing scale: 4px base */
   --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem;
   --s5:1.5rem; --s6:2.5rem; --s7:4rem; --s8:6rem;
   --radius:14px;
   --maxw:70rem;
 }
-/* Light palette keeps the same warm paper / brass character. */
+/* Light palette keeps the same paper feel, now with a forest-green character. */
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#faf8f2;
-  --surface:#f0ede4;
-  --surface-2:#e8e3d7;
-  --line:#d4cebf;
-  --text:#24231d;
-  --muted:#625e53;
-  --accent:#80601f;
-  --brass:#875229;
+  --bg:#f5f8f4;
+  --surface:#e9f0ea;
+  --surface-2:#dde8df;
+  --line:#c3d1c6;
+  --text:#18211c;
+  --muted:#52625a;
+  --accent:#2f6b47;
+  --brass:#3f7d5c;
   --button-text:#ffffff;
-  --accent-hover:#6a4e17;
-  --reading-top:#f6f3eb;
-  --reading-bottom:#eae4d7;
-  --hover-border:#aaa18b;
-  --shadow:rgba(70,58,31,.12);
+  --accent-hover:#24563a;
+  --reading-top:#f0f5ef;
+  --reading-bottom:#e0eae1;
+  --hover-border:#8fa898;
+  --shadow:rgba(24,45,32,.12);
 }
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth;}
@@ -466,11 +466,11 @@ html.js .book{
   <div class="wrap">
     <div>
       <div class="hero-id" data-reveal style="--i:0">
-        <img class="avatar" src="headshot.png" alt="Maxwell Hanks" style="object-fit:cover">
-        <p class="hero-kicker">Brisbane, AU · <strong>BMath ’27</strong> · The University of Queensland</p>
+        <!-- <img class="avatar" src="headshot.png" alt="Maxwell Hanks" style="object-fit:cover"> -->
+            <!-- --  <p class="hero-kicker">Brisbane, AU · <strong>BMath ’27</strong> · The University of Queensland</p> -->
       </div>
       <h1 data-reveal style="--i:1">Maxwell Hanks</h1>
-      <p class="lede" data-reveal style="--i:2">Hi! I'm a second-year Bachelor of Mathematics (Mathematical AI + Computer Science) student at UQ. I enjoy building projects across <strong>machine learning</strong>, <strong>statistics</strong>, and <strong>finance</strong>, and read the wonderful literature and research behind them for fun.</p>
+      <p class="lede" data-reveal style="--i:2">Hi! I'm Maxwell (Max, Muzz), a final-year Bachelor of Mathematics (Mathematical AI + Computer Science) student at UQ. I enjoy building projects across <strong>machine learning</strong>, <strong>statistics</strong>, and <strong>finance</strong>, and read the wonderful literature and research behind them for fun.</p>
       <p class="lede" data-reveal style="--i:3"><strong>Reading:</strong> Geiss - Measure, Probability & Functional Analysis</p>
       <div class="cta-row" data-reveal style="--i:4">
         <a class="btn btn-primary" href="#projects">See the projects</a>
@@ -486,7 +486,7 @@ html.js .book{
   <div class="wrap" data-stagger>
     <div class="stat">
       <div class="num"><span data-count="3">3</span> / <span data-count="124">124</span></div>
-      <div class="lbl">IMC Trading AlgoJam ’26 - adaptive multi-model time-series trading</div>
+      <div class="lbl">IMC Trading AlgoJam ’26 - time series trading</div>
     </div>
     <div class="stat">
       <div class="num"><span data-count="6.25" data-sep>6.25</span> / 7.00</div>
@@ -494,7 +494,7 @@ html.js .book{
     </div>
     <div class="stat">
       <div class="num"><span data-count="250">250</span>+ hrs</div>
-      <div class="lbl">teaching mathematics to high-school and university students</div>
+      <div class="lbl">teaching and tutoring mathematics </div>
     </div>
   </div>
 </section>
@@ -502,65 +502,63 @@ html.js .book{
 <!-- ============ PROJECTS ============ -->
 <section class="section" id="projects">
   <div class="wrap">
-    <p class="eyebrow" data-animate>Projects</p>
-    <h2 data-animate>Selected work</h2>
+    <h2 data-animate>Projects</h2>
     <p class="section-intro" data-animate>Projects across machine learning, statistics, and finance. Code on <a href="https://github.com/maxwellhanks">GitHub</a>.</p>
     <!-- Add a project by copying one complete project-row article below. -->
     <div class="project-list">
+
+    <article class="project-row" data-animate>
+        <div class="project-body">
+            <div class="meta"><span>2026 · Python, Jupyter, PyTorch</span></div>
+        <h3><a href="https://github.com/maxwellhanks/ImageNet-Pretraining-for-Satellite-Image-Classification">ImageNet Pretraining for Cross-Domain Satellite Image Classification</a></h3>
+        <p>Investigated the impact of pretraining strategies on label efficiency and cross-domain generalisation for satellite image classification, comparing ResNet-50 and Vision Transformer (ViT-B/16) architectures.</p>
+
+
+        </div>
+        <a class="project-link" href="https://github.com/maxwellhanks/ImageNet-Pretraining-for-Satellite-Image-Classification" aria-label="View ImageNet Pretraining for Satellite Image Classification" tabindex="-1"><span aria-hidden="true">↗</span></a>
+    </article>
+
+
       <article class="project-row" data-animate>
         <div class="project-body">
-        <div class="meta"><span>2026 · Python</span><span>regime-adaptive forecasting</span></div>
+            <div class="meta"><span>2026 · Python</span></div>
         <h3><a href="https://github.com/maxwellhanks/AlgoJam-3-Strategy">IMC x UQ FinTech AlgoJam 3 - regime-adaptive multi-strategy forecasting</a></h3>
         <p>Designed instrument-specific time-series models spanning peg mean-reversion, Holt's ETS trend-following, volatility-gated regime-switching, and seasonal decomposition against a fitted annual cycle. All positions routed through a budget-constrained sizer with priority-ranked trimming.</p>
-        <div class="metric-row">
-          <div class="metric"><div class="num"><span data-count="3">3</span> / <span data-count="124">124</span></div><div class="lbl">final placing</div></div>
-          <div class="metric"><div class="num"><span data-count="9">9</span></div><div class="lbl">instruments traded</div></div>
-          <div class="metric"><div class="num">ETS</div><div class="lbl">framework</div></div>
-        </div>
-        <div class="chip-row"><span class="chip">Holt's ETS</span><span class="chip">regime-switching</span><span class="chip">seasonal decomposition</span><span class="chip">minority game</span></div>
-      
+
+
         </div>
         <a class="project-link" href="https://github.com/maxwellhanks/AlgoJam-3-Strategy" aria-label="View IMC x UQ FinTech AlgoJam 3 - regime-adaptive multi-strategy forecasting" tabindex="-1"><span aria-hidden="true">↗</span></a>
       </article>
+
+
+
+
+
       <article class="project-row" data-animate>
         <div class="project-body">
-        <div class="meta"><span>2026 · Python</span><span>statistical arbitrage</span></div>
+        <div class="meta"><span>2026 · Python</span></div>
         <h3><a href="https://github.com/maxwellhanks/Susquehanna-Algothon-26-Strategy">Susquehanna Algothon ’26 - adaptive multi-model time-series trading</a></h3>
         <p>Selected cointegrated pairs offline via Engle–Granger and ADF stationarity testing, modelled mean-reverting spreads as Ornstein–Uhlenbeck processes, and hedged residual exposure against the index. Volatility-scaled sizing; validated by walk-forward backtesting on unseen data.</p>
-        <div class="metric-row">
-          <div class="metric"><div class="num"><span data-count="161">161</span> / <span data-count="394">394</span></div><div class="lbl">final placing</div></div>
-          <div class="metric"><div class="num"><span data-count="51">51</span></div><div class="lbl">instruments traded</div></div>
-          <div class="metric"><div class="num">OU</div><div class="lbl">spreads</div></div>
-        </div>
-        <div class="chip-row"><span class="chip">cointegration</span><span class="chip">ADF / Engle–Granger</span><span class="chip">walk-forward</span><span class="chip">vol targeting</span></div>
-      
+
+
         </div>
         <a class="project-link" href="https://github.com/maxwellhanks/Susquehanna-Algothon-26-Strategy" aria-label="View Susquehanna Algothon ’26 - adaptive multi-model time-series trading" tabindex="-1"><span aria-hidden="true">↗</span></a>
       </article>
       <article class="project-row" data-animate>
         <div class="project-body">
-        <div class="meta"><span>2026 · Python, MATLAB</span></div>
+        <div class="meta"><span>2026 · Python</span></div>
         <h3><a href="https://github.com/maxwellhanks">Optimal execution via HJB &amp; neural networks</a></h3>
         <p>Formulated liquidation as continuous-time stochastic control, solved the linear-quadratic benchmark analytically, and extended to nonlinear market impact with neural-network approximation. (Still a work in progress :D)</p>
-        <div class="metric-row">
-          <div class="metric"><div class="num">ε-opt</div><div class="lbl">validated vs dynamic programming</div></div>
-        </div>
-        <div class="chip-row"><span class="chip">stochastic control</span><span class="chip">HJB</span><span class="chip">neural nets</span></div>
-      
+
         </div>
         <a class="project-link" href="https://github.com/maxwellhanks" aria-label="View Optimal execution via HJB &amp; neural networks" tabindex="-1"><span aria-hidden="true">↗</span></a>
       </article>
       <article class="project-row" data-animate>
         <div class="project-body">
-        <div class="meta"><span>2026 · Python, NumPy, Pandas</span></div>
+            <div class="meta"><span>2026 · Python, Pandas, Numpy</span></div>
         <h3><a href="https://github.com/maxwellhanks/Barra-style-multi-factor-equity-risk-model">Barra-style multi-factor equity risk model</a></h3>
         <p>Daily factor returns via cross-sectional WLS; EWMA/Newey–West factor covariance with PSD enforcement and shrunk specific risk. Euler risk decomposition and walk-forward volatility-forecast validation.</p>
-        <div class="metric-row">
-          <div class="metric"><div class="num"><span data-count="94">94</span></div><div class="lbl">stock universe</div></div>
-          <div class="metric"><div class="num"><span data-count="6">6</span></div><div class="lbl">style factors</div></div>
-        </div>
-        <div class="chip-row"><span class="chip">factor models</span><span class="chip">covariance estimation</span><span class="chip">risk decomposition</span></div>
-      
+
         </div>
         <a class="project-link" href="https://github.com/maxwellhanks/Barra-style-multi-factor-equity-risk-model" aria-label="View Barra-style multi-factor equity risk model" tabindex="-1"><span aria-hidden="true">↗</span></a>
       </article>
@@ -572,8 +570,7 @@ html.js .book{
 <section class="section" id="about">
   <div class="wrap">
     <div class="about-copy">
-      <p class="eyebrow" data-animate>About</p>
-      <h2 data-animate>About myself</h2>
+      <h2 data-animate>About</h2>
       <div data-stagger>
         <p>I’m studying a <strong>Bachelor of Mathematics at UQ</strong>, majoring in Mathematical Artificial Intelligence with a minor in Computer Science. My coursework centres on statistical machine learning, probability & stochastic processes, software engineering, and linear algebra & optimisation.</p>
         <p>Outside lectures I design and build projects that bridge <strong>data science, machine learning, and mathematical modelling</strong>, and I keep a running stack of maths journals and books on the go.</p>
@@ -598,8 +595,7 @@ html.js .book{
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience">
   <div class="wrap">
-    <p class="eyebrow" data-animate>Experience</p>
-    <h2 data-animate>Teaching the maths I love</h2>
+    <h2 data-animate>Experience</h2>
     <div class="timeline" data-stagger>
       <div class="entry">
         <div class="top">
@@ -633,8 +629,7 @@ html.js .book{
 <!-- ============ SKILLS ============ -->
 <section class="section" id="skills">
   <div class="wrap">
-    <p class="eyebrow" data-animate>Skills</p>
-    <h2 data-animate>Toolkit</h2>
+    <h2 data-animate>Skills & interests</h2>
     <div class="skills-grid" data-stagger>
       <div class="skill-group">
         <h3>Languages</h3>
@@ -661,8 +656,7 @@ html.js .book{
 <!-- ============ READING ============ -->
 <section class="section reading" id="reading">
   <div class="wrap">
-    <p class="eyebrow" data-animate>Reading</p>
-    <h2 data-animate>The bookshelf</h2>
+    <h2 data-animate>Reading</h2>
     <p class="section-intro" data-animate>The current collection!</p>
     <div class="ipod" data-animate>
       <div class="coverflow" id="coverflow" tabindex="0" role="region" aria-roledescription="Cover Flow carousel" aria-label="Books I’m currently reading. Use the left and right arrow keys to browse.">
@@ -722,22 +716,18 @@ html.js .book{
 <!-- ============ MUSIC ============ -->
 <section class="section music" id="music">
   <div class="wrap">
-    <p class="eyebrow" data-animate>Music</p>
     <h2 data-animate>Ensembles and other music</h2>
     <p class="section-intro" data-animate>Here are some ensembles and orchestras I am in to name a few!</p>
     <div class="music-grid" data-stagger>
       <div class="entry">
-        <p class="role">Current ensemble</p>
         <h3>Brisbane Philharmonic Orchestra</h3>
         <p>Percussion, repertoire including Bernstein's West Side Story and Britten's Guide to the Orchestra!</p>
       </div>
       <div class="entry">
-        <p class="role">Current ensemble</p>
         <h3>Queensland Youth Symphony</h3>
         <p>Glockenspiel/Bells for Mahler 7! A long piece to say the least, but memorable!</p>
       </div>
       <div class="entry">
-        <p class="role">Current ensemble</p>
         <h3>UQ Wind Symphony</h3>
         <p>Never a quiet day in UQWS, from slapsticks to brake drums, my hands are always moving!</p>
       </div>
