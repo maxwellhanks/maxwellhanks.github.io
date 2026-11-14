@@ -389,36 +389,9 @@ html.js .book{
 @media(min-width:56rem){section[id],#top{scroll-margin-top:4.5rem;}} /* anchors clear the sticky header */
 
 @media (prefers-reduced-motion:no-preference){
-  /* Hero entrance: staggered rise on page load (pure CSS, works without JS) */
-  [data-reveal]{
-    animation:rise .7s cubic-bezier(.22,.9,.3,1) both;
-    animation-delay:calc(var(--i,0)*95ms + .1s);
-  }
-  @keyframes rise{
-    from{opacity:0;translate:0 18px;}
-    to{opacity:1;translate:0 0;}
-  }
-
-  /* Scroll-triggered reveals: JS adds .in-view; without JS nothing is ever hidden.
-     Reveal uses `translate` while hover uses `transform`, so the two never fight. */
-  html.js [data-animate],
-  html.js [data-stagger]>*{
-    opacity:0;translate:0 16px;
-    transition:
-      opacity .7s ease var(--d,0s),
-      translate .7s cubic-bezier(.22,.9,.3,1) var(--d,0s),
-      transform .25s ease,
-      box-shadow .25s ease,
-      border-color .25s ease;
-  }
-  html.js [data-animate].in-view,
-  html.js [data-stagger]>.in-view{opacity:1;translate:0 0;}
-
-  /* Eyebrows always stay opaque (don't fade in) */
-  html.js .eyebrow{opacity:1 !important;}
-
   /* Hover micro-interactions */
   .btn{transition:transform .18s ease,background .18s ease,border-color .18s ease;}
+  .timeline .entry,.music .entry{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;}
   @media (hover:hover){
     .btn:hover{transform:translateY(-2px);}
     .timeline .entry:hover,.music .entry:hover{
@@ -465,14 +438,14 @@ html.js .book{
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="hero-id" data-reveal style="--i:0">
+      <div class="hero-id">
         <!-- <img class="avatar" src="headshot.png" alt="Maxwell Hanks" style="object-fit:cover"> -->
             <!-- --  <p class="hero-kicker">Brisbane, AU · <strong>BMath ’27</strong> · The University of Queensland</p> -->
       </div>
-      <h1 data-reveal style="--i:1">Maxwell Hanks</h1>
-      <p class="lede" data-reveal style="--i:2">Hi! I'm Maxwell (Max, Muzz), a final-year Bachelor of Mathematics (Mathematical AI + Computer Science) student at UQ. I enjoy building projects across <strong>machine learning</strong>, <strong>statistics</strong>, and <strong>finance</strong>, and read the wonderful literature and research behind them for fun.</p>
-      <p class="lede" data-reveal style="--i:3"><strong>Reading:</strong> Geiss - Measure, Probability & Functional Analysis</p>
-      <div class="cta-row" data-reveal style="--i:4">
+      <h1>Maxwell Hanks</h1>
+      <p class="lede">Hi! I'm Maxwell (Max, Muzz), a final-year Bachelor of Mathematics (Mathematical AI + Computer Science) student at UQ. I enjoy building projects across <strong>machine learning</strong>, <strong>statistics</strong>, and <strong>finance</strong>, and read the wonderful literature and research behind them for fun.</p>
+      <p class="lede"><strong>Reading:</strong> Geiss - Measure, Probability & Functional Analysis</p>
+      <div class="cta-row">
         <a class="btn btn-primary" href="#projects">See the projects</a>
         <a class="btn" href="Hanks_Maxwell_Resume.pdf" download>Download resume</a>
       </div>
@@ -483,7 +456,7 @@ html.js .book{
 
 <!-- ============ 30-SECOND SCAN STRIP ============ -->
 <section class="scan-strip" aria-label="Highlights">
-  <div class="wrap" data-stagger>
+  <div class="wrap">
     <div class="stat">
       <div class="num"><span data-count="3">3</span> / <span data-count="124">124</span></div>
       <div class="lbl">IMC Trading AlgoJam ’26 - time series trading</div>
@@ -502,12 +475,12 @@ html.js .book{
 <!-- ============ PROJECTS ============ -->
 <section class="section" id="projects">
   <div class="wrap">
-    <h2 data-animate>Projects</h2>
-    <p class="section-intro" data-animate>Projects across machine learning, statistics, and finance. Code on <a href="https://github.com/maxwellhanks">GitHub</a>.</p>
+    <h2>Projects</h2>
+    <p class="section-intro">Projects across machine learning, statistics, and finance. Code on <a href="https://github.com/maxwellhanks">GitHub</a>.</p>
     <!-- Add a project by copying one complete project-row article below. -->
     <div class="project-list">
 
-    <article class="project-row" data-animate>
+    <article class="project-row">
         <div class="project-body">
             <div class="meta"><span>2026 · Python, Jupyter, PyTorch</span></div>
         <h3><a href="https://github.com/maxwellhanks/ImageNet-Pretraining-for-Satellite-Image-Classification">ImageNet Pretraining for Cross-Domain Satellite Image Classification</a></h3>
@@ -519,7 +492,7 @@ html.js .book{
     </article>
 
 
-      <article class="project-row" data-animate>
+      <article class="project-row">
         <div class="project-body">
             <div class="meta"><span>2026 · Python</span></div>
         <h3><a href="https://github.com/maxwellhanks/AlgoJam-3-Strategy">IMC x UQ FinTech AlgoJam 3 - regime-adaptive multi-strategy forecasting</a></h3>
@@ -534,7 +507,7 @@ html.js .book{
 
 
 
-      <article class="project-row" data-animate>
+      <article class="project-row">
         <div class="project-body">
         <div class="meta"><span>2026 · Python</span></div>
         <h3><a href="https://github.com/maxwellhanks/Susquehanna-Algothon-26-Strategy">Susquehanna Algothon ’26 - adaptive multi-model time-series trading</a></h3>
@@ -544,7 +517,7 @@ html.js .book{
         </div>
         <a class="project-link" href="https://github.com/maxwellhanks/Susquehanna-Algothon-26-Strategy" aria-label="View Susquehanna Algothon ’26 - adaptive multi-model time-series trading" tabindex="-1"><span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-row" data-animate>
+      <article class="project-row">
         <div class="project-body">
         <div class="meta"><span>2026 · Python</span></div>
         <h3><a href="https://github.com/maxwellhanks">Optimal execution via HJB &amp; neural networks</a></h3>
@@ -553,7 +526,7 @@ html.js .book{
         </div>
         <a class="project-link" href="https://github.com/maxwellhanks" aria-label="View Optimal execution via HJB &amp; neural networks" tabindex="-1"><span aria-hidden="true">↗</span></a>
       </article>
-      <article class="project-row" data-animate>
+      <article class="project-row">
         <div class="project-body">
             <div class="meta"><span>2026 · Python, Pandas, Numpy</span></div>
         <h3><a href="https://github.com/maxwellhanks/Barra-style-multi-factor-equity-risk-model">Barra-style multi-factor equity risk model</a></h3>
@@ -570,8 +543,8 @@ html.js .book{
 <section class="section" id="about">
   <div class="wrap">
     <div class="about-copy">
-      <h2 data-animate>About</h2>
-      <div data-stagger>
+      <h2>About</h2>
+      <div>
         <p>I’m studying a <strong>Bachelor of Mathematics at UQ</strong>, majoring in Mathematical Artificial Intelligence with a minor in Computer Science. My coursework centres on statistical machine learning, probability & stochastic processes, software engineering, and linear algebra & optimisation.</p>
         <p>Outside lectures I design and build projects that bridge <strong>data science, machine learning, and mathematical modelling</strong>, and I keep a running stack of maths journals and books on the go.</p>
         <p>Aside from my studies in mathematics, I have a passion for music performance and composition, including playing piano and percussion in pit bands, symphony orchestras, and other ensembles!</p>
@@ -595,8 +568,8 @@ html.js .book{
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience">
   <div class="wrap">
-    <h2 data-animate>Experience</h2>
-    <div class="timeline" data-stagger>
+    <h2>Experience</h2>
+    <div class="timeline">
       <div class="entry">
         <div class="top">
           <div>
@@ -629,8 +602,8 @@ html.js .book{
 <!-- ============ SKILLS ============ -->
 <section class="section" id="skills">
   <div class="wrap">
-    <h2 data-animate>Skills & interests</h2>
-    <div class="skills-grid" data-stagger>
+    <h2>Skills & interests</h2>
+    <div class="skills-grid">
       <div class="skill-group">
         <h3>Languages</h3>
         <div class="chip-row">
@@ -656,9 +629,9 @@ html.js .book{
 <!-- ============ READING ============ -->
 <section class="section reading" id="reading">
   <div class="wrap">
-    <h2 data-animate>Reading</h2>
-    <p class="section-intro" data-animate>The current collection!</p>
-    <div class="ipod" data-animate>
+    <h2>Reading</h2>
+    <p class="section-intro">The current collection!</p>
+    <div class="ipod">
       <div class="coverflow" id="coverflow" tabindex="0" role="region" aria-roledescription="Cover Flow carousel" aria-label="Books I’m currently reading. Use the left and right arrow keys to browse.">
         <figure class="book" data-title="Stochastic Dynamics" data-author="Crauel &amp; Gundlach">
           <div class="cover has-img c5"><img src="covers/stochdyn.jpg" alt="Cover of Stochastic Dynamics edited by Crauel and Gundlach" loading="lazy"></div>
@@ -716,9 +689,9 @@ html.js .book{
 <!-- ============ MUSIC ============ -->
 <section class="section music" id="music">
   <div class="wrap">
-    <h2 data-animate>Ensembles and other music</h2>
-    <p class="section-intro" data-animate>Here are some ensembles and orchestras I am in to name a few!</p>
-    <div class="music-grid" data-stagger>
+    <h2>Ensembles and other music</h2>
+    <p class="section-intro">Here are some ensembles and orchestras I am in to name a few!</p>
+    <div class="music-grid">
       <div class="entry">
         <h3>Brisbane Philharmonic Orchestra</h3>
         <p>Percussion, repertoire including Bernstein's West Side Story and Britten's Guide to the Orchestra!</p>
@@ -732,7 +705,7 @@ html.js .book{
         <p>Never a quiet day in UQWS, from slapsticks to brake drums, my hands are always moving!</p>
       </div>
     </div>
-    <div class="staff" data-animate aria-hidden="true">
+    <div class="staff" aria-hidden="true">
       <svg viewBox="0 0 560 28" preserveAspectRatio="none">
         <line x1="0" y1="4"  x2="560" y2="4"/>
         <line x1="0" y1="10" x2="560" y2="10"/>
@@ -761,29 +734,6 @@ html.js .book{
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) return;
-
-  /* ---- Scroll-triggered reveals ----
-     [data-animate]  -> element fades/rises on its own
-     [data-stagger]  -> each child fades/rises with an 80ms cascade */
-  var revealObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      if (el.hasAttribute('data-stagger')) {
-        Array.prototype.forEach.call(el.children, function (child, i) {
-          child.style.setProperty('--d', (i * 0.08) + 's');
-          child.classList.add('in-view');
-        });
-      } else {
-        el.classList.add('in-view');
-      }
-      revealObserver.unobserve(el);
-    });
-  }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
-
-  document.querySelectorAll('[data-animate],[data-stagger]').forEach(function (el) {
-    revealObserver.observe(el);
-  });
 
   /* ---- Metric count-ups ----
      <span data-count="161">161</span> counts 0 -> 161 when scrolled into view.
