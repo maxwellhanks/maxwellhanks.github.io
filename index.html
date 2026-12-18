@@ -25,22 +25,22 @@
 /* ============ Tokens ============ */
 :root{
   color-scheme:dark;
-  --bg:#0e1210;          /* deep green-charcoal */
-  --surface:#18211c;
-  --surface-2:#202b25;
-  --line:#2f3d35;
+  --bg:#101010;          /* deep green-charcoal */
+  --surface:#1b1b1b;
+  --surface-2:#2a2a2a;
+  --line:#3a3a3a;
   --text:#e6ede8;        /* cool off-white with a green cast */
-  --muted:#9aaba0;
-  --accent:#6fbf8e;      /* soft moss green */
-  --brass:#a8d5ba;       /* pale sage — the human notes */
+  --muted:#adadad;
+  --accent:#82a780;      /* soft moss green */
+  --brass:#8cb686;       /* pale sage — the human notes */
   --button-text:#0a120d;
-  --accent-hover:#8ccfa6;
-  --reading-top:#090c0a;
-  --reading-bottom:#121a15;
-  --hover-border:#3f5a4a;
+  --accent-hover:#cccccc;
+  --reading-top:#0b0b0b;
+  --reading-bottom:#1a1a1a;
+  --hover-border:#5b5b5b;
   --shadow:rgba(0,0,0,.35);
   --font-display:"Roboto",system-ui,sans-serif;
-  --font-body:"Fira Sans",system-ui,sans-serif;
+  --font-body:"Arial",system-ui,sans-serif;
   --font-mono:"Menlo",ui-monospace,monospace;
   /* spacing scale: 4px base */
   --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem;
@@ -51,20 +51,20 @@
 /* Light palette keeps the same paper feel, now with a forest-green character. */
 :root[data-theme="light"]{
   color-scheme:light;
-  --bg:#f5f8f4;
-  --surface:#e9f0ea;
-  --surface-2:#dde8df;
-  --line:#c3d1c6;
-  --text:#18211c;
-  --muted:#52625a;
+  --bg:#f5f5f5;
+  --surface:#ececec;
+  --surface-2:#e6e6e6;
+  --line:#cfcfcf;
+  --text:#1e1e1e;
+  --muted:#5d5d5d;
   --accent:#2f6b47;
   --brass:#3f7d5c;
   --button-text:#ffffff;
-  --accent-hover:#24563a;
+  --accent-hover:#575757;
   --reading-top:#f0f5ef;
-  --reading-bottom:#e0eae1;
-  --hover-border:#8fa898;
-  --shadow:rgba(24,45,32,.12);
+  --reading-bottom:#e9e9e9;
+  --hover-border:#a8a8a8;
+  --shadow:rgba(45, 45, 45, 0.12);
 }
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth;}
@@ -277,6 +277,8 @@ html:not(.js) .theme-toggle{display:none;}
   display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;
   margin-bottom:var(--s2);
 }
+.entry .top { margin-bottom: 0.2rem; }
+.entry .edu-meta { margin: 0.2rem 0 0; line-height: 1.2; }
 .entry h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;}
 .entry .org{color:var(--muted);font-size:.92rem;}
 .entry .when{font-family:var(--font-mono);font-size:.76rem;color:var(--brass);white-space:nowrap;}
@@ -411,8 +413,8 @@ html.js .book{
     <a class="logo" href="#top" aria-label="Maxwell Hanks — home">maxwell<em>@</em>hanks<em>:~$</em></a>
     <nav class="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#reading">Reading</a></li>
         <li><a href="#music">Music</a></li>
@@ -443,7 +445,7 @@ html.js .book{
             <!-- --  <p class="hero-kicker">Brisbane, AU · <strong>BMath ’27</strong> · The University of Queensland</p> -->
       </div>
       <h1>Maxwell Hanks</h1>
-      <p class="lede">Hi! I'm Maxwell (Max, Muzz), a final-year Bachelor of Mathematics student majoring in Mathematical Artificial Intelligence at UQ. I enjoy building projects across <strong>machine learning</strong>, <strong>statistics</strong>, and <strong>finance</strong>, and read the wonderful literature and research behind them for fun.</p>
+      <p class="lede">Hi! I'm Maxwell (Max, Muzz), a final-year Bachelor of Mathematics student (Mathematical AI) at UQ. I love all things <strong>AI, ML, statistics</strong>, and <strong>optimization</strong>, both research & theory, problems & applications!</p>
       <p class="lede"><strong>Reading:</strong> Geiss - Measure, Probability & Functional Analysis</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#projects">See the projects</a>
@@ -454,20 +456,30 @@ html.js .book{
   </div>
 </section>
 
-<!-- ============ 30-SECOND SCAN STRIP ============ -->
-<section class="scan-strip" aria-label="Highlights">
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
   <div class="wrap">
-    <div class="stat">
-      <div class="num"><span data-count="3">3</span> / <span data-count="124">124</span></div>
-      <div class="lbl">IMC Trading AlgoJam ’26 - time series trading</div>
-    </div>
-    <div class="stat">
-      <div class="num"><span data-count="5.88" data-sep>5.88</span> / 7.0</div>
-      <div class="lbl">cumulative GPA (79.7 WAM)</div>
-    </div>
-    <div class="stat">
-      <div class="num"><span data-count="250">250</span>+ hrs</div>
-      <div class="lbl">teaching and tutoring mathematics </div>
+    <div class="about-copy">
+      <h2>About</h2>
+      <div>
+        <p>I’m studying a <strong>Bachelor of Mathematics at UQ</strong>, majoring in Mathematical Artificial Intelligence, minoring in Computer Science.</p>
+        <p>My research interests include, but not limited to artificial intelligence, data science, machine learning theory, applied statistics, linear algebra, and optimization techniques. I'm also currently exploring systems programming in C and Rust, as well as high performance computing.</p>
+        <p>Outside of university, I enjoy designing and building projects that bridge the gap between <strong>machine learning & statistics</strong>, exploring theoretical and computational problems, partaking in math/trading competitions, and reading mathematical & computational research and books! </p>
+        <p>Aside from my passions in mathematics, I enjoy musical composition, as well as playing piano & percussion in pit bands, symphony orchestras and wind ensembles!</p>
+
+        <h3 style="font-family:var(--font-display);font-size:1.05rem;margin:var(--s5) 0 var(--s3);">Education</h3>
+        <div class="entry">
+          <div class="top">
+            <div>
+              <h4>Bachelor of Mathematics</h4>
+              <p class="org">The University of Queensland · Major in Mathematical Artificial Intelligence</p>
+            </div>
+            <time class="when" datetime="2027">2026 – 2027</time>
+          </div>
+          <p class="org edu-meta"><em>GPA 5.88 / 7.00</em> · Expected completion Nov 2027</p>
+          <p class="org edu-meta">Relevant coursework: Statistical Inference, Deep Learning, Algorithms &amp; Data Structures, Mathematical Analysis, Linear Algebra</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -539,31 +551,6 @@ html.js .book{
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="about-copy">
-      <h2>About</h2>
-      <div>
-        <p>I’m studying a <strong>Bachelor of Mathematics at UQ</strong>, majoring in Mathematical Artificial Intelligence. My coursework centres on statistical machine learning, probability & stochastic processes, software engineering, and linear algebra & optimisation.</p>
-        <p>Outside lectures I design and build projects that bridge <strong>data science, machine learning, and mathematical modelling</strong>, and I keep a running stack of maths journals and books on the go.</p>
-        <p>Aside from my studies in mathematics, I have a passion for music performance and composition, including playing piano and percussion in pit bands, symphony orchestras, and other ensembles!</p>
-
-        <h3 style="font-family:var(--font-display);font-size:1.05rem;margin:var(--s5) 0 var(--s3);">Education</h3>
-        <div class="entry">
-          <div class="top">
-            <div>
-              <h3>Bachelor of Mathematics</h3>
-              <p class="org">The University of Queensland — Mathematical Artificial Intelligence (Major)</p>
-            </div>
-            <span class="when">2025 – 2027</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ EXPERIENCE ============ -->
 <section class="section" id="experience">
   <div class="wrap">
@@ -572,10 +559,10 @@ html.js .book{
       <div class="entry">
         <div class="top">
           <div>
-            <h3>Connect Presenter</h3>
+            <h3>Seminar Presenter</h3>
             <p class="org">Connect Education - Brisbane, QLD</p>
           </div>
-          <span class="when">2026 – now</span>
+          <span class="when">2026 – present</span>
         </div>
         <ul>
           <li>Deliver targeted exam-preparation workshops, using IA/EA data to tailor content and close knowledge gaps.</li>
@@ -588,7 +575,7 @@ html.js .book{
             <h3>Academic Tutor</h3>
             <p class="org">Private · All Access Education · KIS Academics - hybrid</p>
           </div>
-          <span class="when">2025 – now</span>
+          <span class="when">2025 – present</span>
         </div>
         <ul>
           <li>250+ hours tutoring high-school students across Australian curricula: study skills, exam prep, assignment planning.</li>
@@ -601,24 +588,24 @@ html.js .book{
 <!-- ============ SKILLS ============ -->
 <section class="section" id="skills">
   <div class="wrap">
-    <h2>Skills & interests</h2>
+    <h2>Skills &amp; interests</h2>
     <div class="skills-grid">
       <div class="skill-group">
         <h3>Languages</h3>
         <div class="chip-row">
-          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C / C++</span><span class="chip">R</span><span class="chip">MATLAB</span><span class="chip">Lua</span><span class="chip">HTML/CSS</span>
+          <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C / C++</span><span class="chip">Rust</span><span class="chip">R</span><span class="chip">MATLAB</span><span class="chip">Bash</span><span class="chip">Lua</span><span class="chip">HTML/CSS</span>
         </div>
       </div>
       <div class="skill-group">
-        <h3>Tools</h3>
+        <h3>ML &amp; tools</h3>
         <div class="chip-row">
-          <span class="chip">NumPy / Pandas</span><span class="chip">TensorFlow</span><span class="chip">JAX</span><span class="chip">Jupyter</span><span class="chip">Git / GitHub</span><span class="chip">LaTeX</span><span class="chip">Linux</span><span class="chip">Vim</span>
+          <span class="chip">PyTorch</span><span class="chip">JAX</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">NumPy / Pandas</span><span class="chip">Matplotlib</span><span class="chip">Hugging Face</span><span class="chip">Git / GitHub</span><span class="chip">Linux</span><span class="chip">Neovim</span><span class="chip">Jupyter</span><span class="chip">LaTeX</span>
         </div>
       </div>
       <div class="skill-group">
         <h3>Focus areas</h3>
         <div class="chip-row">
-          <span class="chip">statistical modelling</span><span class="chip">probability &amp; stochastics</span><span class="chip">optimisation</span><span class="chip">numerical linear algebra</span><span class="chip">AI / ML</span><span class="chip">DSA</span><span class="chip">OOP</span>
+          <span class="chip">Statistics</span><span class="chip">Probability &amp; measure</span><span class="chip">Optimization</span><span class="chip">Linear algebra</span><span class="chip">AI / ML</span><span class="chip">DSA</span><span class="chip">OOP</span>
         </div>
       </div>
     </div>
