@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV - Maxwell Hanks</title>
+<meta name="description" content="Maxwell Hanks - CV">
+<script>
+/* Apply the saved theme before painting the page. Same key as the homepage. */
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var theme = 'dark';
+  try {
+    var saved = localStorage.getItem('maxwell-portfolio-theme');
+    if (saved === 'light' || saved === 'dark') theme = saved;
+  } catch (e) {}
+  root.dataset.theme = theme;
+})();
+</script>
+<style>
+/* ============ Tokens (identical to the homepage) ============ */
+:root{
+  color-scheme:dark;
+  --bg:#080808;
+  --surface:#1b1b1b;
+  --surface-2:#2a2a2a;
+  --line:#3a3a3a;
+  --text:#e6ede8;
+  --muted:#adadad;
+  --accent:#82a780;
+  --brass:#8cb686;
+  --button-text:#0a120d;
+  --accent-hover:#cccccc;
+  --font-display:"Roboto",system-ui,sans-serif;
+  --font-body:"Arial",system-ui,sans-serif;
+  --font-mono:"Menlo",ui-monospace,monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem;
+  --s5:1.5rem; --s6:2.5rem; --s7:4rem; --s8:6rem;
+  --radius:14px;
+  --maxw:70rem;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5f5f5;
+  --surface:#ececec;
+  --surface-2:#e6e6e6;
+  --line:#cfcfcf;
+  --text:#1e1e1e;
+  --muted:#5d5d5d;
+  --accent:#2f6b47;
+  --brass:#3f7d5c;
+  --button-text:#ffffff;
+  --accent-hover:#575757;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;text-underline-offset:3px;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+.skip-link{
+  position:absolute;left:var(--s4);top:-3rem;z-index:100;
+  background:var(--accent);color:var(--bg);font-weight:600;
+  padding:var(--s2) var(--s4);border-radius:8px;transition:top .15s;
+}
+.skip-link:focus{top:var(--s4);}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--s4);width:100%;}
+@media(min-width:48rem){.wrap{padding-inline:var(--s6);}}
+
+/* ============ Header (identical to the homepage) ============ */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .wrap{
+  display:flex;align-items:center;gap:var(--s4);
+  padding-block:var(--s3);
+}
+.site-nav{margin-left:auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.site-nav::-webkit-scrollbar{display:none;}
+.logo{
+  font-family:var(--font-mono);font-size:.95rem;font-weight:500;
+  color:var(--text);letter-spacing:.02em;white-space:nowrap;
+}
+.logo em{color:var(--accent);font-style:normal;}
+.site-nav ul{display:flex;gap:var(--s3);list-style:none;align-items:center;}
+.site-nav a{
+  color:var(--muted);font-size:.92rem;font-weight:500;white-space:nowrap;
+  padding:var(--s1) 0;
+}
+.site-nav a:hover{color:var(--text);text-decoration:none;}
+.site-nav a[aria-current="page"]{color:var(--text);}
+.nav-icons{display:flex;flex-shrink:0;gap:var(--s3);align-items:center;margin-left:var(--s2);}
+.nav-icons a{color:var(--muted);display:inline-flex;}
+.nav-icons a:hover{color:var(--accent);}
+.nav-icons svg{width:19px;height:19px;fill:currentColor;}
+
+.theme-toggle{
+  display:inline-grid;place-items:center;flex-shrink:0;
+  width:36px;height:36px;border:1px solid var(--line);border-radius:8px;
+  background:var(--surface);color:var(--muted);cursor:pointer;
+}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent);}
+.theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+html:not(.js) .theme-toggle{display:none;}
+@media(max-width:55.99rem){
+  .site-header .wrap{flex-wrap:wrap;gap:var(--s2) var(--s4);}
+  .nav-icons{margin-left:auto;}
+  .site-nav{order:3;flex:1 1 100%;margin-left:0;}
+  .site-nav ul{justify-content:center;gap:clamp(.65rem,3vw,1.5rem);}
+}
+@media(max-width:23rem){
+  .logo{font-size:.8rem;}
+  .nav-icons{gap:var(--s2);}
+  .site-nav ul{justify-content:flex-start;}
+}
+
+/* ============ CV page ============ */
+main{flex:1;display:flex;flex-direction:column;}
+.cv-section{padding-block:var(--s5) var(--s6);flex:1;display:flex;flex-direction:column;}
+.cv-section .wrap{flex:1;display:flex;flex-direction:column;}
+.cv-embed{
+  flex:1;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.cv-embed object{
+  width:100%;flex:1;display:block;
+  height:calc(100vh - 11rem);min-height:600px;
+}
+.cv-fallback{padding:var(--s5);color:var(--muted);font-size:.94rem;}
+.cv-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:var(--s3);
+  padding:var(--s3) var(--s4);border-top:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.78rem;color:var(--muted);
+}
+
+/* Footer */
+.site-footer{padding-block:var(--s6);border-top:1px solid var(--line);}
+.site-footer .wrap{
+  display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;justify-content:space-between;
+}
+.footer-links{display:flex;gap:var(--s4);flex-wrap:wrap;}
+.footer-links a{color:var(--muted);font-size:.92rem;}
+.footer-links a:hover{color:var(--accent);}
+.site-footer .fine{font-family:var(--font-mono);font-size:.74rem;color:var(--muted);}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html#top" aria-label="Maxwell Hanks — home">maxwell<em>@</em>hanks<em>:~$</em></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#reading">Reading</a></li>
+        <li><a href="index.html#music">Music</a></li>
+        <li><a href="cv.html" aria-current="page">CV</a></li>
+      </ul>
+    </nav>
+    <div class="nav-icons">
+      <a href="https://github.com/maxwellhanks" aria-label="GitHub profile">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1 9 9 0 1 0 20.9 13.1Z"/></svg>
+      </button>
+      <a href="https://linkedin.com/in/maxwell-hanks" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 0H2.4C1.1 0 0 1.1 0 2.4v11.2C0 14.9 1.1 16 2.4 16h11.2c1.3 0 2.4-1.1 2.4-2.4V2.4C16 1.1 14.9 0 13.6 0ZM4.9 13.6H2.5V6.2h2.4v7.4ZM3.7 5.1a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8Zm9.9 8.5h-2.4V9.9c0-.9 0-2-1.2-2s-1.4 1-1.4 2v3.7H6.2V6.2h2.3v1h.1c.3-.6 1.1-1.2 2.3-1.2 2.4 0 2.9 1.6 2.9 3.7v3.9Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cv-section" aria-label="Curriculum vitae">
+    <div class="wrap">
+      <div class="cv-embed">
+        <object data="Hanks_Maxwell_Resume.pdf#view=FitH" type="application/pdf" aria-label="Maxwell Hanks CV (PDF)">
+          <div class="cv-fallback">
+            Your browser can't display the PDF inline.
+            <a href="Hanks_Maxwell_Resume.pdf" target="_blank" rel="noopener">Open the CV in a new tab</a>.
+          </div>
+        </object>
+        <div class="cv-bar">
+          <span>Hanks_Maxwell_Resume.pdf</span>
+          <a href="Hanks_Maxwell_Resume.pdf" target="_blank" rel="noopener">Open in new tab ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="mailto:hankslings@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/maxwell-hanks">LinkedIn</a>
+      <a href="https://github.com/maxwellhanks">GitHub</a>
+    </div>
+    <p class="fine">© 2026 Maxwell Hanks · Brisbane, QLD</p>
+  </div>
+</footer>
+
+<script>
+/* Theme toggle, sharing the homepage's saved preference. */
+(function () {
+  var root = document.documentElement;
+  var button = document.getElementById('themeToggle');
+  function syncButton() {
+    var dark = root.dataset.theme !== 'light';
+    var label = 'Switch to ' + (dark ? 'light' : 'dark') + ' mode';
+    button.setAttribute('aria-pressed', String(dark));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+  button.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('maxwell-portfolio-theme', root.dataset.theme); }
+    catch (e) {}
+    syncButton();
+  });
+  syncButton();
+})();
+</script>
+</body>
+</html>
